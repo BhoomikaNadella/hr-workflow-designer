@@ -3,16 +3,16 @@ import { Handle, Position } from "reactflow";
 export default function StartNode({ data }: any) {
   return (
     <div style={{
-      padding: 10,
-      border: "2px solid #f59e0b",
-      borderRadius: 10,
-      background: "#fff7ed",
+      padding: 12,
+      borderRadius: 12,
+      background: "#ecfdf5",
+      border: "1px solid #10b981",
+      boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
       minWidth: 150,
     }}>
       <strong>🚀 Start</strong>
       <div>{data.title}</div>
 
-      {/* ONLY output */}
       <Handle type="source" position={Position.Bottom} />
     </div>
   );

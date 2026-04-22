@@ -15,11 +15,12 @@ export default function SimulationPanel({ nodes, edges, validate }: any) {
       position: "absolute",
       bottom: 20,
       right: 20,
-      background: "#111827",
+      background: "#1f2937",
       color: "white",
       padding: 15,
-      borderRadius: 10,
+      borderRadius: 12,
       width: 260,
+      boxShadow: "0 4px 10px rgba(0,0,0,0.3)"
     }}>
       <button
         onClick={run}
