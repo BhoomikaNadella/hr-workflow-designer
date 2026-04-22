@@ -1,73 +1,129 @@
-# React + TypeScript + Vite
+# HR Workflow Designer (React + React Flow)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🚀 Overview
 
-Currently, two official plugins are available:
+This project is a prototype of an HR Workflow Designer that allows users to visually create and simulate workflows such as onboarding, approvals, and automated actions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It provides a drag-and-drop interface where nodes represent workflow steps and edges represent execution flow.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+* Drag and drop workflow builder
+* Multiple node types:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+  * Start Node
+  * Task Node
+  * Approval Node
+  * Automated Node
+  * End Node
+* Connect nodes to define workflow logic
+* Dynamic configuration panel for each node
+* Mock API integration for automated actions
+* Workflow simulation panel with execution logs
+* Basic validation (Start node, End node, connections)
+* Delete nodes and edges
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🏗️ Architecture
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The project is structured into modular layers:
+
+### Components
+
+* `Canvas.tsx` → Main workflow builder
+* `Sidebar.tsx` → Node creation panel
+* `NodePanel.tsx` → Node configuration form
+* `SimulationPanel.tsx` → Execution simulator
+
+### Nodes
+
+Each node is a reusable component:
+
+* StartNode
+* TaskNode
+* ApprovalNode
+* AutomatedNode
+* EndNode
+
+### API Layer
+
+* `mock.ts`
+
+  * `GET /automations` → returns available actions
+  * `POST /simulate` → simulates workflow execution
+
+---
+
+## 🧠 How It Works
+
+* The workflow is represented as a graph:
+
+  * Nodes = steps
+  * Edges = connections
+* Execution starts from the Start node
+* The system traverses nodes using edge connections
+* Logs are generated step-by-step during simulation
+
+---
+
+## ▶️ How to Run
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open:
+http://localhost:5173
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🧪 Example Workflow
+
+Start → Task → Approval → Automated → End
+
+Example:
+
+* Collect documents
+* Manager approval
+* Send email automatically
+* Complete workflow
+
+---
+
+## ⚙️ Design Decisions
+
+* Used React Flow for graph-based UI
+* Separated UI, node logic, and API layer
+* Implemented controlled forms for reliability
+* Used adjacency mapping for workflow execution
+* Mock API used to simulate backend behavior
+
+---
+
+## ⚠️ Assumptions
+
+* Only one Start node allowed
+* Linear execution (first outgoing edge is followed)
+* No backend persistence required
+* Mock API is sufficient for prototype
+
+---
+
+## 🚀 Future Improvements
+
+* Support branching workflows
+* Add cycle detection UI
+* Export/Import workflow as JSON
+* Undo/Redo functionality
+* Auto-layout for better positioning
+* Backend integration for saving workflows
+
+---
+
+## 📌 Conclusion
+
+This project demonstrates building a scalable workflow system with React, focusing on modular architecture, dynamic forms, and graph-based execution.
